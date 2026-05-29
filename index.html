@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AllshoreGlobal — Global Talent Built for US Companies</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #111; background: #fff; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem; background: #0a0f1e; border-bottom: 1px solid #1e2a40;
+    }
+    .nav-logo { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+    .nav-links a { color: #c8d0e0; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: #2563eb; color: #fff; padding: 0.55rem 1.25rem;
+      border-radius: 6px; font-size: 0.9rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #1d4ed8; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2563eb; margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.5rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+    h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    p { color: #444; font-size: 1rem; margin-bottom: 1rem; }
+    .subtitle { font-size: 1.15rem; color: #555; max-width: 600px; }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      display: inline-block; background: #2563eb; color: #fff;
+      padding: 0.8rem 1.75rem; border-radius: 7px; font-weight: 700; font-size: 1rem;
+      transition: background 0.2s; margin-right: 1rem; margin-top: 0.5rem;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary {
+      display: inline-block; border: 2px solid #2563eb; color: #2563eb;
+      padding: 0.8rem 1.75rem; border-radius: 7px; font-weight: 700; font-size: 1rem;
+      transition: all 0.2s; margin-top: 0.5rem;
+    }
+    .btn-secondary:hover { background: #2563eb; color: #fff; }
+
+    /* ===== HERO ===== */
+    #home {
+      background: linear-gradient(135deg, #0a0f1e 0%, #0f1f3d 60%, #0a1628 100%);
+      color: #fff; padding: 7rem 2rem 6rem;
+    }
+    #home h1 { color: #fff; margin-bottom: 1.25rem; }
+    #home .subtitle { color: #a8b8d0; margin-bottom: 2rem; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 3.5rem; }
+    .hero-stat .number { font-size: 2rem; font-weight: 800; color: #2563eb; }
+    .hero-stat .label { font-size: 0.85rem; color: #8899aa; margin-top: 0.2rem; }
+    .hero-stat .badge { font-size: 1rem; font-weight: 700; color: #34d399; }
+
+    /* ===== OUTSOURCING / REGIONS ===== */
+    #outsourcing { background: #f8fafc; }
+    .region-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .region-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 1.5rem; transition: box-shadow 0.2s;
+    }
+    .region-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .region-card .flag { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .region-card h3 { font-size: 1rem; color: #111; }
+    .region-card .country { font-size: 0.8rem; font-weight: 600; color: #2563eb; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.35rem; }
+    .region-card .savings { font-size: 0.85rem; font-weight: 700; color: #059669; margin: 0.5rem 0; }
+    .region-card .roles-label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.08em; }
+    .region-card .roles { font-size: 0.85rem; color: #444; }
+
+    /* ===== ROLES ===== */
+    #roles { background: #fff; }
+    .roles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .role-card {
+      border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.5rem;
+      transition: box-shadow 0.2s;
+    }
+    .role-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .role-card .category { font-size: 0.75rem; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+    .role-card .stack { font-size: 0.8rem; color: #666; margin-top: 0.4rem; }
+    .role-card a { font-size: 0.85rem; font-weight: 600; color: #2563eb; margin-top: 0.75rem; display: inline-block; }
+
+    /* ===== EXPERIENCE ===== */
+    #experience { background: #f8fafc; }
+    .exp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .exp-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.5rem;
+    }
+    .exp-card .level { font-size: 1.1rem; font-weight: 800; color: #2563eb; margin-bottom: 0.3rem; }
+    .exp-card .years { font-size: 0.8rem; color: #888; margin-bottom: 0.6rem; }
+    .exp-card .titles { font-size: 0.85rem; color: #666; margin-bottom: 0.4rem; font-style: italic; }
+    .industries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .industry-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.5rem;
+    }
+    .industry-card .num { font-size: 0.75rem; font-weight: 700; color: #2563eb; margin-bottom: 0.4rem; }
+    .industry-card .impact { font-size: 0.85rem; color: #059669; font-weight: 600; margin-top: 0.5rem; }
+
+    /* ===== ADVANCED SKILLS ===== */
+    #advanced-skills { background: #0a0f1e; color: #fff; }
+    #advanced-skills h2 { color: #fff; }
+    #advanced-skills p { color: #8899aa; }
+    #advanced-skills .section-label { color: #60a5fa; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .skill-card {
+      background: #111827; border: 1px solid #1e2a40; border-radius: 10px; padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .skill-card:hover { border-color: #2563eb; }
+    .skill-card .num { font-size: 0.75rem; font-weight: 700; color: #60a5fa; margin-bottom: 0.5rem; }
+    .skill-card h3 { color: #e2e8f0; }
+    .skill-card p { color: #8899aa; font-size: 0.9rem; }
+    .skill-card .locations { font-size: 0.8rem; color: #6b7280; margin-top: 0.5rem; }
+    .capabilities { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+    .cap-card {
+      background: #111827; border: 1px solid #1e2a40; border-radius: 10px; padding: 1.5rem;
+    }
+    .cap-card .num { font-size: 0.75rem; font-weight: 700; color: #60a5fa; margin-bottom: 0.4rem; }
+    .cap-card h3 { color: #e2e8f0; font-size: 1rem; }
+    .cap-card p { color: #8899aa; font-size: 0.85rem; }
+
+    /* ===== ENGAGEMENT MODELS ===== */
+    #engagement-models { background: #fff; }
+    .models-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.75rem; margin-top: 2.5rem; }
+    .model-card {
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem;
+      transition: box-shadow 0.2s;
+    }
+    .model-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.09); }
+    .model-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .model-card .tagline { font-size: 0.95rem; color: #555; margin-bottom: 1rem; }
+    .benefits-list { list-style: none; margin-bottom: 1rem; }
+    .benefits-list li { font-size: 0.9rem; color: #444; padding: 0.3rem 0; padding-left: 1.2rem; position: relative; }
+    .benefits-list li::before { content: "✓"; color: #059669; position: absolute; left: 0; font-weight: 700; }
+    .ideal-for { font-size: 0.85rem; color: #888; margin-top: 0.5rem; }
+
+    /* ===== ABOUT ===== */
+    #about { background: #f8fafc; }
+    .about-stats { display: flex; flex-wrap: wrap; gap: 2rem; margin: 2rem 0; }
+    .about-stat .num { font-size: 2.2rem; font-weight: 800; color: #2563eb; }
+    .about-stat .lbl { font-size: 0.85rem; color: #666; }
+    .team-tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .tier-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem;
+    }
+    .tier-card h3 { font-size: 1rem; color: #2563eb; margin-bottom: 0.3rem; }
+    .tier-card .roles { font-size: 0.8rem; color: #666; font-style: italic; }
+    .ops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .ops-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.5rem;
+    }
+    .ops-card .num { font-size: 0.75rem; font-weight: 700; color: #2563eb; margin-bottom: 0.4rem; }
+    .ops-card .proof { font-size: 0.8rem; color: #059669; font-weight: 600; margin-top: 0.5rem; }
+
+    /* ===== CONTACT ===== */
+    #contact { background: #0a0f1e; color: #fff; }
+    #contact h2 { color: #fff; }
+    #contact .section-label { color: #60a5fa; }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 2.5rem; }
+    @media (max-width: 700px) { .contact-layout { grid-template-columns: 1fr; gap: 2rem; } }
+    .contact-intro p { color: #8899aa; }
+    .contact-points { margin-top: 1.5rem; }
+    .contact-point { margin-bottom: 1rem; }
+    .contact-point strong { color: #e2e8f0; font-size: 0.95rem; display: block; }
+    .contact-point span { color: #8899aa; font-size: 0.9rem; }
+    .contact-form { background: #111827; border: 1px solid #1e2a40; border-radius: 12px; padding: 2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.85rem; color: #8899aa; margin-bottom: 0.4rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; background: #1e2a40; border: 1px solid #2a3a54; border-radius: 7px;
+      padding: 0.75rem 1rem; color: #e2e8f0; font-size: 0.95rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: #2563eb; }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .form-submit {
+      width: 100%; background: #2563eb; color: #fff; border: none; border-radius: 7px;
+      padding: 0.9rem; font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: background 0.2s; margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: #1d4ed8; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #060a14; color: #8899aa; padding: 2.5rem 2rem; text-align: center;
+      font-size: 0.875rem; border-top: 1px solid #1e2a40;
+    }
+    footer a { color: #60a5fa; }
+
+    /* ===== UTILITY ===== */
+    .text-center { text-align: center; }
+    .mt-1 { margin-top: 1rem; }
+    .mt-2 { margin-top: 2rem; }
+    .divider { border: none; border-top: 1px solid #e2e8f0; margin: 3rem 0; }
+    .cta-band { background: #2563eb; color: #fff; text-align: center; padding: 3.5rem 2rem; }
+    .cta-band h2 { color: #fff; margin-bottom: 1rem; }
+    .cta-band p { color: #bfdbfe; max-width: 600px; margin: 0 auto 1.5rem; }
+    .cta-band .btn-white {
+      display: inline-block; background: #fff; color: #2563eb;
+      padding: 0.85rem 2rem; border-radius: 7px; font-weight: 700; font-size: 1rem;
+      transition: opacity 0.2s;
+    }
+    .cta-band .btn-white:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-logo">AllshoreGlobal</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#outsourcing">Outsourcing</a></li>
+    <li><a href="#roles">Roles</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#advanced-skills">Advanced Skills</a></li>
+    <li><a href="#engagement-models">Engagement Models</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Talent</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home">
+  <div class="container">
+    <div class="section-label">Global Talent Built for US Companies</div>
+    <h1>World-class teams,<br>delivered globally.</h1>
+    <p class="subtitle">Scale faster with AllshoreGlobal. We deploy elite global talent that integrates seamlessly into your organisation.</p>
+    <a href="#contact" class="btn-primary">Book a discovery call</a>
+    <a href="#engagement-models" class="btn-secondary">Explore services</a>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="number">70%</div>
+        <div class="label">Average cost reduction vs. US hires</div>
+      </div>
+      <div class="hero-stat">
+        <div class="badge">Immediate</div>
+        <div class="label">Pre-vetted shortlists from our active bench</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number">2,400+</div>
+        <div class="label">Specialists placed across 18 countries</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number">98%</div>
+        <div class="label">Client retention after the first year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OUTSOURCING / REGIONS ===== -->
+<section id="outsourcing">
+  <div class="container">
+    <div class="section-label">Where Your Team Lives</div>
+    <h2>One partner. Eighteen countries.</h2>
+    <p class="subtitle">We staff from the regions and cities where the right talent for your role actually lives — not wherever a single delivery center happens to be.</p>
+
+    <div class="region-grid">
+      <!-- NEARSHORE -->
+      <div class="region-card">
+        <div class="flag">🇲🇽</div>
+        <div class="country">Mexico</div>
+        <h3>Mexico City, Guadalajara</h3>
+        <div class="savings">Save 40–60% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">AI Engineers, Full-Stack, QA Automation, Project Managers</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">🇨🇴</div>
+        <div class="country">Colombia</div>
+        <h3>Bogotá, Medellín</h3>
+        <div class="savings">Save 45–65% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">DevOps, Frontend, UX/UI, Customer Success</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">🇧🇷</div>
+        <div class="country">Brazil</div>
+        <h3>São Paulo, Rio de Janeiro</h3>
+        <div class="savings">Save 50–65% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">Mobile Engineers, Data Scientists, Backend Architects</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">🇦🇷</div>
+        <div class="country">Argentina</div>
+        <h3>Buenos Aires</h3>
+        <div class="savings">Save 50–65% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">Product Designers, AI Research, ML Engineers</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">🇨🇱</div>
+        <div class="country">Chile</div>
+        <h3>Santiago</h3>
+        <div class="savings">Save 45–60% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">Site Reliability Engineers, SecOps, Fintech Devs</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">🇨🇷</div>
+        <div class="country">Costa Rica</div>
+        <h3>San José</h3>
+        <div class="savings">Save 45–60% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">Support Engineers, Financial Analysts, QA Leads</div>
+      </div>
+      <!-- OFFSHORE -->
+      <div class="region-card">
+        <div class="flag">🇮🇳</div>
+        <div class="country">India</div>
+        <h3>Bangalore, Hyderabad</h3>
+        <div class="savings">Save 65–75% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">Backend (Java/Python), Data Science, ML, Cloud Architects</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">🇱🇰</div>
+        <div class="country">Sri Lanka</div>
+        <h3>Colombo</h3>
+        <div class="savings">Save 60–75% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">Embedded Systems, .NET, Cloud Ops</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">🇵🇭</div>
+        <div class="country">Philippines</div>
+        <h3>Manila, Cebu City</h3>
+        <div class="savings">Save 70–80% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">Customer Support, Technical Support, Ops</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">🇻🇳</div>
+        <div class="country">Vietnam</div>
+        <h3>Hanoi, Ho Chi Minh City</h3>
+        <div class="savings">Save 65–75% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">Mobile Dev (iOS/Android), Unity, Blockchain</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">🇵🇱</div>
+        <div class="country">Poland</div>
+        <h3>Warsaw, Kraków</h3>
+        <div class="savings">Save 50–65% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">Security Analysts, SAP, Java Enterprise</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">🇷🇴</div>
+        <div class="country">Romania</div>
+        <h3>Bucharest, Cluj-Napoca</h3>
+        <div class="savings">Save 55–65% vs US hires</div>
+        <div class="roles-label">Popular Roles</div>
+        <div class="roles">System Architects, C++, Python</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROLES ===== -->
+<section id="roles">
+  <div class="container">
+    <div class="section-label">Roles &amp; Deep Tech Stacks</div>
+    <h2>The Roles We Staff. The Stacks We Support.</h2>
+    <p class="subtitle">We don't just find people; we match precise technical proficiency across every function in your business.</p>
+
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="category">Tech &amp; Engineering</div>
+        <h3>Full-Stack &amp; Cloud Architecture</h3>
+        <p style="font-size:0.9rem">Common Roles: Full-Stack Devs, DevOps Engineers, Cloud Architects, Site Reliability Engineers.</p>
+        <div class="stack">Tech Stacks: AWS, Azure, React, Node.js, Python, Kubernetes, Terraform, Snowflake</div>
+        <a href="#contact">Inquire for Tech →</a>
+      </div>
+      <div class="role-card">
+        <div class="category">AI &amp; Data Science</div>
+        <h3>Machine Learning &amp; Data Ops</h3>
+        <p style="font-size:0.9rem">Common Roles: AI/ML Engineers, Data Scientists, MLOps Specialists, Data Analysts.</p>
+        <div class="stack">Stacks: PyTorch, TensorFlow, OpenAI API, LangChain, Pinecone, Pandas, Apache Spark</div>
+        <a href="#contact">Inquire for AI →</a>
+      </div>
+      <div class="role-card">
+        <div class="category">Finance &amp; Accounting</div>
+        <h3>Global Financial Operations</h3>
+        <p style="font-size:0.9rem">Common Roles: CPAs, Financial Analysts, Accounts Payable/Receivable, Tax Specialists.</p>
+        <div class="stack">Stacks: NetSuite, QuickBooks, Oracle, SAP, Bill.com, Expensify, Microsoft Dynamics</div>
+        <a href="#contact">Inquire for Finance →</a>
+      </div>
+      <div class="role-card">
+        <div class="category">Customer Support</div>
+        <h3>CX &amp; Support Operations</h3>
+        <p style="font-size:0.9rem">Common Roles: Support Leads, CX Managers, Technical Support Specialists.</p>
+        <div class="stack">Tools: Zendesk, Salesforce Service Cloud, Intercom, HubSpot, Freshdesk, Gorgias</div>
+        <a href="#contact">Inquire for CX →</a>
+      </div>
+      <div class="role-card">
+        <div class="category">Healthcare</div>
+        <h3>Medical BPO &amp; Support</h3>
+        <p style="font-size:0.9rem">Common Roles: Medical Billers, Claims Specialists, Intake Coordinators.</p>
+        <div class="stack">Tools: Epic, Cerner, Athenahealth, eClinicalWorks, HIPAA-compliant platforms</div>
+        <a href="#contact">Inquire for Healthcare →</a>
+      </div>
+      <div class="role-card">
+        <div class="category">FinTech</div>
+        <h3>Digital Finance &amp; Payments</h3>
+        <p style="font-size:0.9rem">Common Roles: Fraud Analysts, Compliance Officers, Payment Ops.</p>
+        <div class="stack">Stacks: SQL, Tableau, Stripe API, Plaid, ComplyAdvantage, KYC/AML platforms</div>
+        <a href="#contact">Inquire for FinTech →</a>
+      </div>
+      <div class="role-card">
+        <div class="category">E-commerce</div>
+        <h3>Scalable Store Management</h3>
+        <p style="font-size:0.9rem">Common Roles: Inventory Managers, Catalog Specialists, Fulfillment Coordinators.</p>
+        <div class="stack">Tools: Shopify, Magento, Amazon Seller Central, NetSuite, ShipStation</div>
+        <a href="#contact">Inquire for Ecomm →</a>
+      </div>
+      <div class="role-card">
+        <div class="category">Creative &amp; Marketing</div>
+        <h3>Visual Storytelling &amp; Growth</h3>
+        <p style="font-size:0.9rem">Common Roles: UI/UX Designers, Motion Graphic Artists, Growth Marketers.</p>
+        <div class="stack">Tools: Figma, Adobe Creative Cloud, Webflow, GA4, Meta Ads Manager, Klaviyo</div>
+        <a href="#contact">Inquire for Design →</a>
+      </div>
+      <div class="role-card">
+        <div class="category">HR &amp; People Ops</div>
+        <h3>Global Talent &amp; Culture</h3>
+        <p style="font-size:0.9rem">Common Roles: HR Coordinators, Technical Recruiters, People Operations Specialists.</p>
+        <div class="stack">Stacks: Deel, Rippling, BambooHR, Lever, Greenhouse, Workday, Slack</div>
+        <a href="#contact">Inquire for HR →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Experience Levels &amp; Industries</div>
+    <h2>Four levels of experience, built to scale your org chart.</h2>
+    <p class="subtitle">Tailored teams for complex sectors. We don't just staff roles; we build operational extensions in the time zones and tech stacks that drive your specific industry forward.</p>
+
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="level">Junior</div>
+        <div class="years">1–3 years experience</div>
+        <div class="titles">L1 Support Agents · Data Annotators · QA Testers · Junior Devs</div>
+        <p style="font-size:0.85rem">Foundational talent executing high-volume playbooks. Supervised delivery with rigorous 24/7 SLA adherence.</p>
+      </div>
+      <div class="exp-card">
+        <div class="level">Specialist</div>
+        <div class="years">3–6 years experience</div>
+        <div class="titles">Software Engineers · AI Trainers · Accountants · Digital Marketers</div>
+        <p style="font-size:0.85rem">Experienced domain experts who own specific workflows. Minimum 3+ years with US-standard outputs.</p>
+      </div>
+      <div class="exp-card">
+        <div class="level">Senior</div>
+        <div class="years">6–10 years experience</div>
+        <div class="titles">Senior Eng Leads · Solutions Architects · Finance Directors · ML Engineers</div>
+        <p style="font-size:0.85rem">Independent contributors capable of leading product squads. Vetted for architectural thinking and leadership potential.</p>
+      </div>
+      <div class="exp-card">
+        <div class="level">Principal</div>
+        <div class="years">10+ years experience</div>
+        <div class="titles">Principal Architects · Chief Info Security Officers · Fractional CFOs</div>
+        <p style="font-size:0.85rem">Elite specialists who design entire global talent operations. Strategic partners for CXO-level business scaling.</p>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <h3 style="font-size:1.4rem;margin-bottom:1.5rem;">Industry Service Lines</h3>
+    <div class="industries-grid">
+      <div class="industry-card">
+        <div class="num">01 — IT &amp; Software Engineering</div>
+        <h3>Full-stack engineering pods</h3>
+        <p style="font-size:0.85rem">We embed senior engineers who pair with your team on Slack, attend standups, ship to your repos, and follow your CI/CD. No black-box delivery.</p>
+        <div class="impact">2–3× faster feature velocity · 25–40% lower cloud spend</div>
+      </div>
+      <div class="industry-card">
+        <div class="num">02 — Artificial Intelligence &amp; Data</div>
+        <h3>ML, LLM, RAG and data-stack teams</h3>
+        <p style="font-size:0.85rem">We pair ML engineers with your domain experts, instrument evals from day one, and operate the MLOps pipeline so models are monitored, retrained, and rolled back safely.</p>
+        <div class="impact">Support deflection up 30–50% · Experiment velocity 3–5×</div>
+      </div>
+      <div class="industry-card">
+        <div class="num">03 — Creative &amp; Digital Marketing</div>
+        <h3>Designers, marketers, content leads</h3>
+        <p style="font-size:0.85rem">We build pods that plug into your Figma, HubSpot, GA4, and ad accounts — managed by a creative or growth lead so output stays on-brief and on-brand.</p>
+        <div class="impact">CAC down 20–35% · Content throughput 4× higher</div>
+      </div>
+      <div class="industry-card">
+        <div class="num">04 — Customer Support &amp; CX</div>
+        <h3>24/7 support operations</h3>
+        <p style="font-size:0.85rem">Tier-1 through Tier-3 support across voice, email, and chat. We staff entire CX pods with a dedicated team lead who monitors CSAT and handles scheduling.</p>
+        <div class="impact">CSAT 15–25% higher · Handle time 20% lower</div>
+      </div>
+      <div class="industry-card">
+        <div class="num">05 — Finance &amp; Accounting</div>
+        <h3>Global financial operations</h3>
+        <p style="font-size:0.85rem">Bookkeeping through FP&A, tax, and audit-ready reporting. Each engagement includes a senior finance lead who owns the relationship and the deliverables.</p>
+        <div class="impact">Finance overhead down 40–60% · Close cycles cut by 30%</div>
+      </div>
+      <div class="industry-card">
+        <div class="num">06 — Healthcare &amp; Medical BPO</div>
+        <h3>HIPAA-compliant medical support</h3>
+        <p style="font-size:0.85rem">Revenue cycle management, medical billing, coding, and clinical documentation. All staff are HIPAA-trained with SOC 2-aligned access controls.</p>
+        <div class="impact">Claims denial rate down 35% · AR days reduced by 20%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ADVANCED SKILLS ===== -->
+<section id="advanced-skills">
+  <div class="container">
+    <div class="section-label">Advanced Skill Sets</div>
+    <h2>Engineered for the Future of Work</h2>
+    <p class="subtitle" style="color:#8899aa">We bridge the gap between US innovation and global execution. From AI-native engineering to specialized compliance, our talent is built for the next generation of enterprise challenges.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="num">01</div>
+        <h3>Agentic AI &amp; Autonomous Systems</h3>
+        <p>Advanced LLM orchestration and autonomous agent frameworks for complex enterprise workflows.</p>
+        <div class="locations">Bangalore · São Paulo · Warsaw</div>
+      </div>
+      <div class="skill-card">
+        <div class="num">02</div>
+        <h3>Vector Databases &amp; RAG Architecture</h3>
+        <p>High-performance semantic search and retrieval-augmented generation for large-scale data.</p>
+        <div class="locations">Hyderabad · Buenos Aires · Bucharest</div>
+      </div>
+      <div class="skill-card">
+        <div class="num">03</div>
+        <h3>Post-Quantum Cryptography</h3>
+        <p>Implementing cryptographic standards for the post-quantum era to secure global infrastructure.</p>
+        <div class="locations">Warsaw · Prague · Bangalore</div>
+      </div>
+      <div class="skill-card">
+        <div class="num">04</div>
+        <h3>Web3 &amp; Smart Contract Audit</h3>
+        <p>Deep security analysis for decentralized finance and blockchain-based enterprise applications.</p>
+        <div class="locations">Buenos Aires · Lisbon · Kyiv</div>
+      </div>
+      <div class="skill-card">
+        <div class="num">05</div>
+        <h3>Bioinformatics &amp; Genomics</h3>
+        <p>Advanced data analysis for life sciences and precision medicine research.</p>
+        <div class="locations">Bangalore · Mexico City · Kraków</div>
+      </div>
+      <div class="skill-card">
+        <div class="num">06</div>
+        <h3>SRE &amp; Chaos Engineering</h3>
+        <p>Reliability engineering and proactive failure testing for mission-critical cloud systems.</p>
+        <div class="locations">Bangalore · Bogotá · Bucharest</div>
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid #1e2a40;margin:3rem 0;" />
+
+    <h3 style="color:#e2e8f0;font-size:1.2rem;margin-bottom:1.5rem;">Technical Capabilities</h3>
+    <div class="capabilities">
+      <div class="cap-card">
+        <div class="num">01 — Engineering Excellence</div>
+        <h3>Full-Stack to Cloud-Native</h3>
+        <p>From full-stack development to cloud-native architectures, we build robust systems that scale with your business.</p>
+      </div>
+      <div class="cap-card">
+        <div class="num">02 — Data Intelligence</div>
+        <h3>Analytics &amp; Machine Learning</h3>
+        <p>Advanced analytics, machine learning, and data engineering to turn raw information into actionable insights.</p>
+      </div>
+      <div class="cap-card">
+        <div class="num">03 — Security Infrastructure</div>
+        <h3>Compliance-First Security</h3>
+        <p>SOC 2 alignment, HIPAA-ready environments, and compliance-first security protocols for enterprise-grade safety.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENGAGEMENT MODELS ===== -->
+<section id="engagement-models">
+  <div class="container">
+    <div class="section-label">How We Work</div>
+    <h2>Three engagement models. One operating standard.</h2>
+    <p class="subtitle">Choose the model that fits your stage and objectives.</p>
+
+    <div class="models-grid">
+      <div class="model-card">
+        <h3>Staff Augmentation</h3>
+        <p class="tagline">Embed high-tier offshore talent directly into your internal workflows.</p>
+        <ul class="benefits-list">
+          <li>Rapid scale-up (typically 2–3 weeks)</li>
+          <li>Zero local recruitment liability</li>
+          <li>Full daily management control</li>
+          <li>40–70% cost efficiency vs US hires</li>
+        </ul>
+        <div class="ideal-for"><strong>Ideal for:</strong> Critical gap filling · Niche technical requirements · Peak-season workload spikes · Agile scaling for releases</div>
+        <a href="#contact" class="btn-primary" style="margin-top:1.25rem;font-size:0.9rem;">Hire Talent</a>
+      </div>
+
+      <div class="model-card">
+        <h3>Dedicated Teams</h3>
+        <p class="tagline">A long-term, fully managed extension of your organization.</p>
+        <ul class="benefits-list">
+          <li>Zero recruiter fees &amp; infrastructure costs</li>
+          <li>Exclusive talent retention &amp; loyalty</li>
+          <li>Direct control over team methodologies</li>
+          <li>Complete administrative &amp; payroll management</li>
+        </ul>
+        <div class="ideal-for"><strong>Best for:</strong> New product development · Long-term maintenance · R&D initiatives · Scaling existing departments</div>
+        <a href="#contact" class="btn-primary" style="margin-top:1.25rem;font-size:0.9rem;">Build Your Team</a>
+      </div>
+
+      <div class="model-card">
+        <h3>Project-Based Outsourcing</h3>
+        <p class="tagline">Total project ownership from concept to deployment.</p>
+        <ul class="benefits-list">
+          <li>Fixed-cost predictability</li>
+          <li>End-to-end responsibility</li>
+          <li>Specialized expertise access</li>
+          <li>Accelerated time-to-market</li>
+        </ul>
+        <div class="ideal-for"><strong>Perfect for:</strong> Defined legacy migrations · MVP development · Proof of concepts · Discrete feature builds</div>
+        <a href="#contact" class="btn-primary" style="margin-top:1.25rem;font-size:0.9rem;">Start a Project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BAND ===== -->
+<div class="cta-band">
+  <h2>Ready to build the team your next chapter demands?</h2>
+  <p>A 30-minute conversation. A custom talent strategy. No pitch deck, no obligations.</p>
+  <a href="#contact" class="btn-white">Book a discovery call</a>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About AllshoreGlobal</div>
+    <h2>The standard for global talent operations.</h2>
+    <p class="subtitle">Helping US leaders build vetted, accountable teams across 18 countries.</p>
+
+    <div class="about-stats">
+      <div class="about-stat"><div class="num">18+</div><div class="lbl">Global Regions</div></div>
+      <div class="about-stat"><div class="num">2,400+</div><div class="lbl">Specialists Placed</div></div>
+      <div class="about-stat"><div class="num">96%</div><div class="lbl">Retention Rate</div></div>
+      <div class="about-stat"><div class="num">70%</div><div class="lbl">Avg. Cost Efficiency</div></div>
+    </div>
+
+    <hr class="divider" />
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;flex-wrap:wrap;">
+      <div>
+        <h3 style="font-size:1.3rem;margin-bottom:0.75rem;">Our Philosophy</h3>
+        <p style="font-weight:700;color:#111;">Embedded, not outsourced.</p>
+        <p>We don't just find people; we build infrastructure. Your tools, your standups, our accountability. We focus on clear, scannable integration that builds trust and explains why we are the right extension for your global tech team.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.3rem;margin-bottom:0.75rem;">Our Mission</h3>
+        <p>To eliminate the borders between ambition and talent. We believe in a world where geography is no longer a constraint for US innovation. Our purpose is to build the operational bridge that connects world-class specialists with the world's most ambitious companies.</p>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <h3 style="font-size:1.3rem;margin-bottom:1.5rem;">The Talent Ecosystem</h3>
+    <div class="team-tiers">
+      <div class="tier-card">
+        <h3>Elite Leads</h3>
+        <p style="font-size:0.85rem">Architects and operational leads with 12+ years of enterprise experience. Built to design systems and lead massive global deployments.</p>
+        <div class="roles">Chief Architects · CTO Advisory · Program Directors</div>
+      </div>
+      <div class="tier-card">
+        <h3>Senior Engineers</h3>
+        <p style="font-size:0.85rem">Seasoned contributors with 7–10 years of specific technical mastery. Embedded into your sprint cycles from day one with zero hand-holding.</p>
+        <div class="roles">Full Stack Devs · Data Scientists · Security Ops</div>
+      </div>
+      <div class="tier-card">
+        <h3>Mid-Market Specialists</h3>
+        <p style="font-size:0.85rem">High-growth talent with 3–5 years of experience. Agile, outcome-driven, and trained in enterprise-grade communication.</p>
+        <div class="roles">Frontend Devs · QA Engineers · Ops Analysts</div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <h3 style="font-size:1.3rem;margin-bottom:1.5rem;">Operational Excellence</h3>
+    <p style="margin-bottom:1.5rem;color:#555;">From Compliance to Payroll, We Handle Everything Else.</p>
+    <div class="ops-grid">
+      <div class="ops-card">
+        <div class="num">01 — Compliance</div>
+        <h3>End-to-End Risk Management</h3>
+        <p style="font-size:0.85rem">We operate through our own Employer-of-Record entities, ensuring airtight IP assignment, SOC 2-aligned access controls, and HIPAA/GDPR layers for every role.</p>
+        <div class="proof">PROOF: Zero compliance incidents across 600+ active engagements.</div>
+      </div>
+      <div class="ops-card">
+        <div class="num">02 — Payroll</div>
+        <h3>Global Payroll &amp; Invoicing</h3>
+        <p style="font-size:0.85rem">100% on-time payroll processing with a single consolidated USD invoice. We handle all local tax filings, social security, and benefits administration.</p>
+        <div class="proof">PROOF: 100% on-time payroll · Single consolidated USD invoice.</div>
+      </div>
+      <div class="ops-card">
+        <div class="num">03 — Replacement</div>
+        <h3>Guaranteed Success</h3>
+        <p style="font-size:0.85rem">We replace at our cost within the first 90 days. After that, we run a structured remediation plan and only bill for productive time.</p>
+        <div class="proof">PROOF: Avg. replacement time: 11 days · 96% retention past year one.</div>
+      </div>
+      <div class="ops-card">
+        <div class="num">04 — Security</div>
+        <h3>Device &amp; Access Control</h3>
+        <p style="font-size:0.85rem">Day-one productivity for 92% of placements. We provide high-end hardware, secure access, and managed IT support for your global team.</p>
+        <div class="proof">PROOF: Day-one productivity for 92% of placements.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <h2>Let's build your team.</h2>
+    <div class="contact-layout">
+      <div class="contact-intro">
+        <p>A 30-minute discovery call. A custom talent strategy.</p>
+        <p>No pitch deck, no obligations. Let's define your international talent roadmap.</p>
+        <div class="contact-points">
+          <div class="contact-point">
+            <strong>Email</strong>
+            <span>hello@talentglobal.com</span>
+          </div>
+          <div class="contact-point">
+            <strong>What to expect</strong>
+            <span>A pre-vetted shortlist from our active bench within 48 hours of your discovery call.</span>
+          </div>
+          <div class="contact-point">
+            <strong>Talent domains we cover</strong>
+            <span>IT &amp; Software Engineering · AI &amp; Data · Customer Support · Finance &amp; Accounting · Healthcare BPO · Legal Process · Creative &amp; Marketing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First name *</label>
+            <input type="text" id="fname" placeholder="Jane" />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last name *</label>
+            <input type="text" id="lname" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" placeholder="jane@company.com" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="+1 (555) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label for="company">Company name *</label>
+          <input type="text" id="company" placeholder="Acme Inc." />
+        </div>
+        <div class="form-group">
+          <label for="domain">Talent domain</label>
+          <select id="domain">
+            <option value="">Select a domain...</option>
+            <option>IT &amp; Software Engineering</option>
+            <option>Artificial Intelligence &amp; Data</option>
+            <option>Customer Support &amp; CX</option>
+            <option>Finance &amp; Accounting</option>
+            <option>Healthcare &amp; Medical BPO</option>
+            <option>Legal Process Outsourcing</option>
+            <option>Creative &amp; Digital Marketing</option>
+            <option>HR &amp; People Ops</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="requirement">Tell us your requirement</label>
+          <textarea id="requirement" placeholder="Describe the roles, team size, and timeline you're working with..."></textarea>
+        </div>
+        <button class="form-submit" type="button">Submit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p style="margin-bottom:0.5rem;">
+    <strong style="color:#e2e8f0;">AllshoreGlobal</strong> &mdash; Talent without borders. Standards without compromise.
+  </p>
+  <p style="margin-bottom:1rem;font-size:0.8rem;">
+    <a href="#outsourcing">Nearshore</a> &nbsp;·&nbsp;
+    <a href="#outsourcing">Offshore</a> &nbsp;·&nbsp;
+    <a href="#roles">Specialists</a> &nbsp;·&nbsp;
+    <a href="#engagement-models">Staff Augmentation</a> &nbsp;·&nbsp;
+    <a href="#engagement-models">Dedicated Teams</a> &nbsp;·&nbsp;
+    <a href="#engagement-models">Project-Based</a> &nbsp;·&nbsp;
+    <a href="#about">About Us</a> &nbsp;·&nbsp;
+    <a href="#contact">Contact</a>
+  </p>
+  <p style="font-size:0.8rem;">&copy; 2026 AllshoreGlobal. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
